@@ -1,0 +1,37 @@
+# --- Python Specific ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# --- Virtual Environments ---
+# It's standard to name your environment 'venv' or 'env'
+venv/
+env/
+.venv/
+.env/
+
+# --- Environment Variables (CRITICAL) ---
+# Contains your DB passwords and OpenAI keys. NEVER commit this.
+.env
+.env.local
+.env.*
+
+# --- IDE Settings ---
+# You generally don't want to share local editor settings
+.vscode/
+.idea/
+
+# --- Testing & Quality ---
+.pytest_cache/
+.coverage
+htmlcov/
+mypy_cache/
+
+# --- OS Generated ---
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+*.log
+
