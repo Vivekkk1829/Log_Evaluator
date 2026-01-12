@@ -1,12 +1,14 @@
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
-    # This matches the variable name in your .env file
     DATABASE_URL: str
+    GEMINI_API_KEY: str
+    PINECONE_API_KEY: str
+    PINECONE_INDEX_NAME: str
 
-    class Config:
-        # This tells Pydantic to read from the .env file automatically
-        env_file = ".env"
+    model_config = SettingsConfigDict(
+        env_file=".env", 
+        extra="ignore" 
+    )
 
-# We initialize it here so we can import 'settings' elsewhere
 settings = Settings()

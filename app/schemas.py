@@ -1,6 +1,6 @@
 from pydantic import BaseModel, ConfigDict
 from datetime import datetime
-from typing import Optional, Dict, Any
+from typing import Optional, Dict, Any, List
 
 class LogCreate(BaseModel):
     project: str
@@ -17,9 +17,21 @@ class LogResponse(LogCreate):
     created_at: datetime
     raw_data: Optional[Dict[str, Any]] = None 
 
-    class Config:
-        from_attributes = True
-        
+    model_config = ConfigDict(from_attributes=True)
+
+
+# ✅ 1. New Schema for the AI Analysis
+class IncidentAnalysisResponse(BaseModel):
+    root_cause: str
+    suggested_actions: List[str]
+    confidence: str
+    model_used: str
+    created_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+# ✅ 2. Updated Incident Schema
 class IncidentResponse(BaseModel):
     id: int
     signature: str
@@ -32,5 +44,10 @@ class IncidentResponse(BaseModel):
     first_seen: datetime
     last_seen: datetime
     
-    class Config:
-        from_attributes = True
+    # Added resolved_at since you have it in DB now
+    resolved_at: Optional[datetime] = None 
+    
+    # The Nested AI Analysis (This was missing!)
+    analysis: Optional[IncidentAnalysisResponse] = None
+
+    model_config = ConfigDict(from_attributes=True)
